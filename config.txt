@@ -1,7 +1,7 @@
-master=100
-music=90
+master=80
+music=60
 sfx=100
 hud=100
-width=1920
-height=1080
+width=1280
+height=720
 fullscreen=1
