@@ -330,7 +330,7 @@ void Match::spawnDividerChildren(const sf::Vector2f& position) {
 void Match::cleanupDead() {
     m_bullets.erase(
         std::remove_if(m_bullets.begin(), m_bullets.end(),
-            [](const std::unique_ptr<Bullet>& b) { return !b->isAlive(); }),
+            [](const Bullet& bullet) { return !bullet.isAlive(); }),
         m_bullets.end());
 
     m_enemies.erase(
@@ -347,15 +347,15 @@ void Match::cleanupDead() {
 void Match::checkCollisions() {
     std::vector<sf::Vector2f> dividerPositions;
     for (auto& bullet : m_bullets) {
-        if (!bullet->isAlive()) continue;
+        if (!bullet.isAlive()) continue;
 
-        if (bullet->isFromPlayer()) {
+        if (bullet.isFromPlayer()) {
             for (auto& enemy : m_enemies) {
                 if (!enemy.isAlive()) continue;
-                if (bullet->getBounds().intersects(enemy.getBounds())) {
+                if (bullet.getBounds().intersects(enemy.getBounds())) {
                     AudioManager::instance().playSfx("collision_en.wav");
                     enemy.setHP(enemy.getHP() - 1);
-                    bullet->destroy();
+                    bullet.destroy();
                     if (enemy.getHP() <= 0) {
                         const sf::Vector2f deathPos = enemy.getPosition();
                         const bool wasBoss = enemy.isBoss();
@@ -372,10 +372,10 @@ void Match::checkCollisions() {
                 }
             }
         } else if (m_player->isAlive() && !m_player->isInvulnerable()
-                   && bullet->getBounds().intersects(m_player->getHitboxGlobal())) {
+                   && bullet.getBounds().intersects(m_player->getHitboxGlobal())) {
             AudioManager::instance().playSfx("collision.wav");
             m_player->loseLife();
-            bullet->destroy();
+            bullet.destroy();
             if (!m_player->isAlive()) {
                 m_gameOver = true;
             }
@@ -503,7 +503,7 @@ void Match::update(float dt, Game& game) {
 
         for (auto& bullet : enemy.shoot()) {
             AudioManager::instance().playSfx("shoot.wav");
-            bullet->setColor(sf::Color(186, 66, 40));
+            bullet.setColor(sf::Color(186, 66, 40));
             m_bullets.push_back(std::move(bullet));
         }
     }
@@ -526,7 +526,7 @@ void Match::update(float dt, Game& game) {
     }
 
     for (auto& bullet : m_bullets) {
-        if (bullet->isAlive()) bullet->update(dt);
+        if (bullet.isAlive()) bullet.update(dt);
     }
 
     for (auto& powerUp : m_powerUps) {
@@ -606,7 +606,7 @@ void Match::draw(sf::RenderWindow& window) {
     }
 
     for (const auto& bullet : m_bullets) {
-        bullet->draw(window);
+        bullet.draw(window);
     }
 
     for (const auto& powerUp : m_powerUps) {

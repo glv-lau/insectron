@@ -2,7 +2,6 @@
 #define SCENESTAGEINTRO_H
 
 #include "Scene.h"
-#include "SceneMatch.h"
 #include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/Text.hpp>
 

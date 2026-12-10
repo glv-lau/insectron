@@ -1,5 +1,6 @@
 #include "SceneStageIntro.h"
 #include "../Game.h"
+#include "../Match.h"
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Window/Keyboard.hpp>
 #include <string>
@@ -26,7 +27,7 @@ SceneStageIntro::SceneStageIntro(int stage, float duration)
 
 void SceneStageIntro::handleEvent(const sf::Event& event, Game& game) {
     if (event.type == sf::Event::KeyPressed) {
-        game.setScene(new SceneMatch());
+        game.setScene(new Match());
     }
 }
 
@@ -34,7 +35,7 @@ void SceneStageIntro::update(float dt, Game& game) {
     (void)game;
     m_timer -= dt;
     if (m_timer <= 0.f) {
-        game.setScene(new SceneMatch());
+        game.setScene(new Match());
     }
 }
 

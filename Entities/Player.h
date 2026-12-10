@@ -1,9 +1,7 @@
 #pragma once
 #include "Entity.h"
-#include <memory>
+#include "Bullet.h"
 #include <vector>
-
-class Bullet;
 
 class Player : public Entity {
 public:
@@ -11,7 +9,7 @@ public:
 
     void update(float dt) override;
     void draw(sf::RenderWindow& win) const override;
-    std::vector<std::unique_ptr<Bullet>> shoot(const sf::Texture& bulletTexture);
+    std::vector<Bullet> shoot(const sf::Texture& bulletTexture);
 
     bool canShoot() const { return m_shootTimer <= 0.f; }
     void resetShootTimer() { m_shootTimer = getEffectiveCooldown(); }

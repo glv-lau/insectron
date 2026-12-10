@@ -2,7 +2,6 @@
 #include "Entity.h"
 #include "Bullet.h"
 #include <cstddef>
-#include <memory>
 #include <random>
 #include <vector>
 
@@ -17,7 +16,7 @@ public:
     void update(float dt) override;
     void draw(sf::RenderWindow& window) const override;
 
-    std::vector<std::unique_ptr<Bullet>> shoot();
+    std::vector<Bullet> shoot();
 
     void setHP(int hp) { m_hp = hp; }
     int getHP() const { return m_hp; }

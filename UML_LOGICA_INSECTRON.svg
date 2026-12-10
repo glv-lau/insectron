@@ -82,12 +82,8 @@
   <text x="610" y="374" text-anchor="middle" class="small">presenta el nivel</text>
 
   <rect x="745" y="320" width="190" height="76" rx="9" class="scene"/>
-  <text x="840" y="350" text-anchor="middle" class="className">SceneMatch</text>
-  <text x="840" y="374" text-anchor="middle" class="small">contiene un Match</text>
-
-  <rect x="975" y="320" width="190" height="76" rx="9" class="gameplay"/>
-  <text x="1070" y="350" text-anchor="middle" class="className">Match</text>
-  <text x="1070" y="374" text-anchor="middle" class="small">partida y también Scene</text>
+  <text x="840" y="350" text-anchor="middle" class="className">Match</text>
+  <text x="840" y="374" text-anchor="middle" class="small">partida y también Scene</text>
 
   <rect x="1205" y="320" width="190" height="76" rx="9" class="service"/>
   <text x="1300" y="350" text-anchor="middle" class="className">ScoreManager</text>
@@ -101,12 +97,11 @@
   <text x="265" y="345" text-anchor="middle" class="small">nueva</text>
   <path d="M475 358 H515" class="flow"/>
   <path d="M705 358 H745" class="flow"/>
-  <path d="M935 358 H975" class="flow"/>
-  <path d="M1165 358 H1205" class="flow"/>
+  <path d="M935 358 H1205" class="flow"/>
   <path d="M1395 358 H1410" class="flow"/>
 
-  <path d="M150 396 V435 H1070 V396" class="dashed" marker-end="url(#arrow)"/>
-  <text x="610" y="430" text-anchor="middle" class="small">continuar: SceneMenu crea Match(SavedGame), sin pasar por SceneMatch</text>
+  <path d="M150 396 V435 H840 V396" class="dashed" marker-end="url(#arrow)"/>
+  <text x="500" y="430" text-anchor="middle" class="small">continuar: SceneMenu crea Match(SavedGame)</text>
 
   <rect x="55" y="465" width="1490" height="62" rx="8" class="note"/>
   <text x="75" y="490" class="body"><tspan font-weight="700">Pausa:</tspan> Enter pausa/reanuda; con la partida pausada, Escape guarda mediante SaveGameStore y vuelve al menú.</text>
@@ -125,7 +120,7 @@
 
   <path d="M800 763 V800 H140 V835" class="line"/>
   <path d="M800 800 H1460" class="line"/>
-  <path d="M140 800 V835 M360 800 V835 M580 800 V835 M800 800 V835 M1020 800 V835 M1240 800 V835 M1460 800 V835" class="line"/>
+  <path d="M140 800 V835 M360 800 V835 M580 800 V835 M800 800 V835 M1020 800 V835 M1460 800 V835" class="line"/>
   <text x="805" y="792" class="small">herencia / implementan Scene</text>
 
   <rect x="50" y="835" width="180" height="82" rx="8" class="scene"/>
@@ -144,23 +139,17 @@
   <text x="800" y="868" text-anchor="middle" class="className">SceneStageIntro</text>
   <text x="800" y="892" text-anchor="middle" class="small">presentación</text>
 
-  <rect x="930" y="835" width="180" height="82" rx="8" class="scene"/>
-  <text x="1020" y="868" text-anchor="middle" class="className">SceneMatch</text>
-  <text x="1020" y="892" text-anchor="middle" class="small">wrapper visual</text>
-
-  <rect x="1150" y="835" width="180" height="82" rx="8" class="gameplay"/>
-  <text x="1240" y="868" text-anchor="middle" class="className">Match</text>
-  <text x="1240" y="892" text-anchor="middle" class="small">Scene + lógica/render</text>
+  <rect x="930" y="835" width="180" height="82" rx="8" class="gameplay"/>
+  <text x="1020" y="868" text-anchor="middle" class="className">Match</text>
+  <text x="1020" y="892" text-anchor="middle" class="small">Scene + lógica/render</text>
 
   <rect x="1370" y="835" width="180" height="82" rx="8" class="scene"/>
   <text x="1460" y="868" text-anchor="middle" class="className">SceneHighScores</text>
   <text x="1460" y="892" text-anchor="middle" class="small">tabla de puntajes</text>
 
-  <path d="M1110 930 H1150" class="line" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
-  <text x="1130" y="953" text-anchor="middle" class="small">contiene</text>
   <rect x="650" y="965" width="900" height="56" rx="8" class="note"/>
-  <text x="675" y="989" class="body"><tspan font-weight="700">Solapamiento:</tspan> SceneMatch contiene Match, pero Match también hereda de Scene.</text>
-  <text x="675" y="1011" class="small">El flujo de continuar usa Match directamente; el de partida nueva usa SceneMatch.</text>
+  <text x="675" y="989" class="body"><tspan font-weight="700">Diseño simplificado:</tspan> Match hereda de Scene y gestiona la escena de partida.</text>
+  <text x="675" y="1011" class="small">Tanto partida nueva como continuar usan Match, con o sin estado guardado.</text>
 
   <!-- Gameplay model -->
   <rect x="30" y="1065" width="1540" height="540" rx="14" class="panel"/>
@@ -221,7 +210,7 @@
   <rect x="1195" y="1450" width="330" height="95" rx="8" class="service"/>
   <text x="1360" y="1480" text-anchor="middle" class="className">SaveGameStore</text>
   <text x="1360" y="1504" text-anchor="middle" class="small">validar / cargar / guardar</text>
-  <text x="1360" y="1526" text-anchor="middle" class="small">partida_guardada.txt</text>
+  <text x="1360" y="1526" text-anchor="middle" class="small">partida_guardada.bin</text>
 
   <path d="M270 1285 V1310 H235 V1330" class="line" marker-start="url(#diamond)" marker-end="url(#arrow)"/>
 

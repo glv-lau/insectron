@@ -1,0 +1,7 @@
+initials=DAS
+score=300
+level=1
+wave=0
+lives=98
+x=313.732941
+y=660.159607

@@ -77,8 +77,8 @@ void Player::draw(RenderWindow& win) const {
     }
 }
 
-std::vector<std::unique_ptr<Bullet>> Player::shoot(const Texture& bulletTexture) {
-    std::vector<std::unique_ptr<Bullet>> bullets;
+std::vector<Bullet> Player::shoot(const Texture& bulletTexture) {
+    std::vector<Bullet> bullets;
     if (!canShoot() || !isAlive()) return bullets;
 
     Vector2f pos = getPosition();
@@ -94,11 +94,10 @@ std::vector<std::unique_ptr<Bullet>> Player::shoot(const Texture& bulletTexture)
         for (float deg : angles) {
             const float rad = deg * 3.14159265f / 180.f;
             Vector2f vel(std::sin(rad) * speed, -std::cos(rad) * speed);
-            bullets.push_back(std::make_unique<Bullet>(bulletTexture, basePos, vel, true));
+            bullets.emplace_back(bulletTexture, basePos, vel, true);
         }
     } else {
-        bullets.push_back(std::make_unique<Bullet>(
-            bulletTexture, basePos, Vector2f(0.f, -speed), true));
+        bullets.emplace_back(bulletTexture, basePos, Vector2f(0.f, -speed), true);
     }
 
     resetShootTimer();

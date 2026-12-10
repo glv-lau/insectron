@@ -13,8 +13,8 @@ public:
 
     static ScoreManager& instance();
 
-    void loadHighScores(const std::string& path = "scores.txt");
-    void saveHighScores(const std::string& path = "scores.txt");
+    void loadHighScores(const std::string& path = "scores.bin");
+    void saveHighScores(const std::string& path = "scores.bin");
     void registerScore(int score, const std::string& player = "AAA");
     std::vector<int> getTopScores() const;
     std::vector<ScoreEntry> getEntries() const;

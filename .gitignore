@@ -2,6 +2,8 @@
 *.o
 *.exe
 *.dll
+scores.bin
+partida_guardada.bin
 
 # Ignorar carpetas de compilación
 Debug_Win32/

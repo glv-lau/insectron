@@ -48,7 +48,7 @@ private:
 
 
     std::vector<Enemy> m_enemies;
-    std::vector<std::unique_ptr<Bullet>> m_bullets;
+    std::vector<Bullet> m_bullets;
     std::vector<PowerUp> m_powerUps;
 
     int m_score = 0;

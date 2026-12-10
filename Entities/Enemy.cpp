@@ -197,8 +197,8 @@ void Enemy::drawAimLine(sf::RenderWindow& window, const Vector2f& target,
     window.draw(laser);
 }
 
-std::vector<std::unique_ptr<Bullet>> Enemy::shoot() {
-    std::vector<std::unique_ptr<Bullet>> out;
+std::vector<Bullet> Enemy::shoot() {
+    std::vector<Bullet> out;
 
     if (m_isSniper) {
         if (m_sniperFireReady) {
@@ -209,8 +209,7 @@ std::vector<std::unique_ptr<Bullet>> Enemy::shoot() {
             } else {
                 direction = Vector2f(0.f, 1.f);
             }
-            out.push_back(std::make_unique<Bullet>(
-                *m_bulletTexture, getPosition(), direction * m_bulletSpeed));
+            out.emplace_back(*m_bulletTexture, getPosition(), direction * m_bulletSpeed);
             m_sniperAiming = false;
             m_sniperFireReady = false;
             m_velocity = m_sniperResumeVelocity;
@@ -248,9 +247,8 @@ std::vector<std::unique_ptr<Bullet>> Enemy::shoot() {
         const float aimAngle = std::atan2(aimDir.y, aimDir.x) * 180.f / PI_F;
         const auto emit = [&](float angle, float speed) {
             const float radians = angle * PI_F / 180.f;
-            out.push_back(std::make_unique<Bullet>(
-                *m_bulletTexture, pos,
-                Vector2f(std::cos(radians) * speed, std::sin(radians) * speed)));
+            out.emplace_back(*m_bulletTexture, pos,
+                Vector2f(std::cos(radians) * speed, std::sin(radians) * speed));
         };
 
         if (m_bossShotPattern == 0) {
@@ -309,7 +307,7 @@ std::vector<std::unique_ptr<Bullet>> Enemy::shoot() {
         switch (m_pattern) {
             case PatternType::Single: {
                 Vector2f vel(aimDir.x * m_bulletSpeed, aimDir.y * m_bulletSpeed);
-                out.push_back(std::make_unique<Bullet>(*m_bulletTexture, pos, vel));
+                out.emplace_back(*m_bulletTexture, pos, vel);
                 break;
             }
             case PatternType::Fan: {
@@ -324,7 +322,7 @@ std::vector<std::unique_ptr<Bullet>> Enemy::shoot() {
                     float angle = centerDeg - spread / 2.f + step;
                     float r = angle * PI_F / 180.f;
                     Vector2f vel(std::cos(r) * m_bulletSpeed, std::sin(r) * m_bulletSpeed);
-                    out.push_back(std::make_unique<Bullet>(*m_bulletTexture, pos, vel));
+                    out.emplace_back(*m_bulletTexture, pos, vel);
                 }
                 break;
             }
@@ -334,7 +332,7 @@ std::vector<std::unique_ptr<Bullet>> Enemy::shoot() {
                     float angle = (360.f * i) / n;
                     float r = angle * PI_F / 180.f;
                     Vector2f vel(std::cos(r) * m_bulletSpeed, std::sin(r) * m_bulletSpeed);
-                    out.push_back(std::make_unique<Bullet>(*m_bulletTexture, pos, vel));
+                    out.emplace_back(*m_bulletTexture, pos, vel);
                 }
                 break;
             }
@@ -342,10 +340,10 @@ std::vector<std::unique_ptr<Bullet>> Enemy::shoot() {
                 float angle = m_spiralAngle;
                 float r = angle * PI_F / 180.f;
                 Vector2f vel(std::cos(r) * m_bulletSpeed, std::sin(r) * m_bulletSpeed);
-                out.push_back(std::make_unique<Bullet>(*m_bulletTexture, pos, vel));
+                out.emplace_back(*m_bulletTexture, pos, vel);
                 float r2 = (angle + 20.f) * PI_F / 180.f;
                 Vector2f vel2(std::cos(r2) * m_bulletSpeed, std::sin(r2) * m_bulletSpeed);
-                out.push_back(std::make_unique<Bullet>(*m_bulletTexture, pos, vel2));
+                out.emplace_back(*m_bulletTexture, pos, vel2);
                 break;
             }
         }

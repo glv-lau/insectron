@@ -20,7 +20,6 @@ add_executable(Insectron
     Scenes/SceneInitials.cpp
     Scenes/SceneHighScores.cpp
     Scenes/SceneStageIntro.cpp
-    Scenes/SceneMatch.cpp
     Entities/Entity.cpp
     Entities/Player.cpp
     Entities/Enemy.cpp
@@ -38,6 +37,18 @@ target_include_directories(Insectron PRIVATE
 target_link_libraries(Insectron PRIVATE sfml-graphics sfml-window sfml-system sfml-audio)
 
 configure_file(${CMAKE_SOURCE_DIR}/Nave.png ${CMAKE_BINARY_DIR}/Nave.png COPYONLY)
+
+if(EXISTS ${CMAKE_SOURCE_DIR}/scores.txt)
+    configure_file(${CMAKE_SOURCE_DIR}/scores.txt ${CMAKE_BINARY_DIR}/scores.txt COPYONLY)
+endif()
+
+if(EXISTS ${CMAKE_SOURCE_DIR}/partida_guardada.txt)
+    configure_file(${CMAKE_SOURCE_DIR}/partida_guardada.txt ${CMAKE_BINARY_DIR}/partida_guardada.txt COPYONLY)
+endif()
+
+if(EXISTS ${CMAKE_SOURCE_DIR}/savegame.txt)
+    configure_file(${CMAKE_SOURCE_DIR}/savegame.txt ${CMAKE_BINARY_DIR}/savegame.txt COPYONLY)
+endif()
 
 if(EXISTS ${CMAKE_SOURCE_DIR}/Resources/Tr2n.ttf)
     file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/Resources)
