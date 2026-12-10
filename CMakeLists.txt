@@ -15,7 +15,6 @@ add_executable(Insectron
     Managers/AssetManager.cpp
     Managers/AudioManager.cpp
     Managers/ScoreManager.cpp
-    Scenes/Scene.cpp
     Scenes/SceneMenu.cpp
     Scenes/SceneOptions.cpp
     Scenes/SceneInitials.cpp

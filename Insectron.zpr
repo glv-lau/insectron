@@ -50,9 +50,6 @@ path=Entities\PowerUp.cpp
 cursor=5:68
 open=true
 [source]
-path=Scenes\Scene.cpp
-cursor=0:0
-[source]
 path=Scenes\SceneMenu.cpp
 cursor=101:46
 open=true
