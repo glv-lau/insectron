@@ -35,7 +35,7 @@ namespace {
             && state.level >= 1
             && state.wave >= 0
             && state.lives >= 1
-            && state.lives <= 5
+            && state.lives <= 100
             && std::isfinite(state.playerPosition.x)
             && std::isfinite(state.playerPosition.y);
     }
